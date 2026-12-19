@@ -1,6 +1,6 @@
 // ---------- Settings ----------
 // Address of your FastAPI server (run: uvicorn main:app --reload)
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://mental-health-score-prediction-rcik.onrender.com";
 
 // Assumed range of the model's score. Change if your data uses a different scale.
 const SCORE_MIN = 0;
