@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Estimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Mental Health Estimate</h1>
+      <p class="lede">Answer a few questions about your habits and social media use. The model returns an estimated mental health score.</p>
+      <ul class="chips"><li>Takes about a minute</li><li>Answers are not saved</li><li>Not a diagnosis</li></ul>
+      <p class="status" id="status" role="status">Checking server…</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <form id="predict-form" class="form" novalidate>
+
+      <fieldset>
+        <legend><span class="ico">🙂</span>About you</legend>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="10" max="100" value="20" required>
+        </div>
+
+        <div class="field">
+          <span class="label" id="gender-label">Gender</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="gender-label">
+            <input type="radio" id="gender-male" name="gender" value="Male" checked>
+            <label for="gender-male">Male</label>
+            <input type="radio" id="gender-female" name="gender" value="Female">
+            <label for="gender-female">Female</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" name="country" required>
+            <option value="India" selected>India</option>
+            <option value="USA">USA</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+            <option value="UK">UK</option>
+            <option value="Germany">Germany</option>
+            <option value="Mexico">Mexico</option>
+            <option value="Turkey">Turkey</option>
+            <option value="France">France</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="academic_level">Academic level</label>
+          <select id="academic_level" name="academic_level" required>
+            <option value="High School">High School</option>
+            <option value="Undergraduate" selected>Undergraduate</option>
+            <option value="Graduate">Graduate</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ico">📱</span>Social media</legend>
+
+        <div class="field">
+          <label for="most_used_platform">Platform you use most</label>
+          <select id="most_used_platform" name="most_used_platform" required>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>LinkedIn</option>
+            <option>Snapchat</option>
+            <option>Twitter</option>
+            <option>YouTube</option>
+            <option>TikTok</option>
+            <option>LINE</option>
+            <option>KakaoTalk</option>
+            <option>VKontakte</option>
+            <option>WhatsApp</option>
+            <option>WeChat</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="purpose_of_use">Main reason you use it</label>
+          <select id="purpose_of_use" name="purpose_of_use" required>
+            <option>Entertainment</option>
+            <option>Education</option>
+            <option>Networking</option>
+            <option>News</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="avg_daily_usage_hours">Time on social media per day</label>
+          <div class="slider">
+            <input type="range" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="16" step="0.5" value="4">
+            <output for="avg_daily_usage_hours" data-unit="h">4 h</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="daily_unlocks">Times you unlock your phone per day</label>
+          <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" max="1000" value="60" required>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ico">🌙</span>Daily routine</legend>
+
+        <div class="field">
+          <label for="study_hours">Study time per day</label>
+          <div class="slider">
+            <input type="range" id="study_hours" name="study_hours" min="0" max="16" step="0.5" value="3">
+            <output for="study_hours" data-unit="h">3 h</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="physical_activity_hours">Physical activity per day</label>
+          <div class="slider">
+            <input type="range" id="physical_activity_hours" name="physical_activity_hours" min="0" max="8" step="0.5" value="1">
+            <output for="physical_activity_hours" data-unit="h">1 h</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sleep_hours_per_night">Sleep per night</label>
+          <div class="slider">
+            <input type="range" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="14" step="0.5" value="7">
+            <output for="sleep_hours_per_night" data-unit="h">7 h</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="stress-label">Current stress level</span>
+          <div class="segmented four" role="radiogroup" aria-labelledby="stress-label">
+            <input type="radio" id="stress-low" name="stress_level" value="Low">
+            <label for="stress-low">Low</label>
+            <input type="radio" id="stress-medium" name="stress_level" value="Medium" checked>
+            <label for="stress-medium">Medium</label>
+            <input type="radio" id="stress-high" name="stress_level" value="High">
+            <label for="stress-high">High</label>
+            <input type="radio" id="stress-vhigh" name="stress_level" value="Very High">
+            <label for="stress-vhigh">Very high</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="error" id="error" role="alert" hidden></p>
+
+      <button type="submit" id="submit-btn" class="primary">
+        <span class="btn-text">Get my estimate</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <aside class="result" id="result" aria-live="polite">
+      <div class="result-empty" id="result-empty">
+        <h2>Your estimate</h2>
+        <p>Fill in the form and choose <strong>Get my estimate</strong>. Your score will appear here.</p>
+      </div>
+
+      <div class="result-filled" id="result-filled" hidden>
+        <h2>Your estimate</h2>
+        <div class="face" id="face" aria-hidden="true"></div>
+        <p class="score"><span id="score-value">0</span><span class="score-max" id="score-max">/ 10</span></p>
+        <p class="band" id="band-title"></p>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-track">
+            <span class="zone low"></span>
+            <span class="zone mid"></span>
+            <span class="zone high"></span>
+            <span class="marker" id="marker"></span>
+          </div>
+          <div class="gauge-ends"><span>0</span><span id="gauge-max">10</span></div>
+        </div>
+
+        <p class="band-text" id="band-text"></p>
+        <ul class="tips" id="tips"></ul>
+        <p class="fine">This is a statistical estimate from a model trained on survey data. It is not a diagnosis. If you are struggling, talk to someone you trust or a mental health professional.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
